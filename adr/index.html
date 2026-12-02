@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Pharmacy - Architecture Decisions</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="adr-header">
+        <div class="adr-header__container">
+            <h1 class="adr-header__title">Choose Pharmacy NextGen</h1>
+            <p class="adr-header__subtitle">Architecture Decision Records</p>
+        </div>
+    </header>
+
+    <main class="adr-main">
+        <div class="adr-container">
+            <div class="adr-controls">
+                <button class="adr-btn adr-btn--primary" id="addDecisionBtn">+ New Decision</button>
+            </div>
+
+            <div id="decisionsList" class="adr-decisions-grid">
+                <!-- Decisions loaded dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for adding/editing decisions -->
+    <div id="decisionModal" class="adr-modal" aria-hidden="true">
+        <div class="adr-modal__content">
+            <div class="adr-modal__header">
+                <h2 id="modalTitle" class="adr-modal__title">New Decision</h2>
+                <button class="adr-modal__close" id="closeModalBtn" aria-label="Close">×</button>
+            </div>
+            <form id="decisionForm" class="adr-form">
+                <fieldset class="adr-form__group">
+                    <label for="title" class="adr-label">Title <span class="adr-required">*</span></label>
+                    <input type="text" id="title" name="title" class="adr-input" required>
+                </fieldset>
+
+                <fieldset class="adr-form__group">
+                    <label for="status" class="adr-label">Status <span class="adr-required">*</span></label>
+                    <select id="status" name="status" class="adr-select" required>
+                        <option value="">-- Select status --</option>
+                        <option value="Proposed">Proposed</option>
+                        <option value="Accepted">Accepted</option>
+                        <option value="Deprecated">Deprecated</option>
+                        <option value="Superseded">Superseded</option>
+                    </select>
+                </fieldset>
+
+                <fieldset class="adr-form__group">
+                    <label for="date" class="adr-label">Date <span class="adr-required">*</span></label>
+                    <input type="date" id="date" name="date" class="adr-input" required>
+                </fieldset>
+
+                <fieldset class="adr-form__group">
+                    <label for="context" class="adr-label">Context <span class="adr-required">*</span></label>
+                    <p class="adr-hint">What problem are we solving?</p>
+                    <textarea id="context" name="context" class="adr-textarea" required rows="4"></textarea>
+                </fieldset>
+
+                <fieldset class="adr-form__group">
+                    <label for="optionsConsidered" class="adr-label">Options Considered <span class="adr-required">*</span></label>
+                    <p class="adr-hint">List each option, one per line</p>
+                    <textarea id="optionsConsidered" name="optionsConsidered" class="adr-textarea" required rows="4" placeholder="Option A&#10;Option B&#10;Option C"></textarea>
+                </fieldset>
+
+                <fieldset class="adr-form__group">
+                    <label for="decision" class="adr-label">Decision <span class="adr-required">*</span></label>
+                    <p class="adr-hint">What was chosen?</p>
+                    <textarea id="decision" name="decision" class="adr-textarea" required rows="4"></textarea>
+                </fieldset>
+
+                <fieldset class="adr-form__group">
+                    <label for="positiveImpacts" class="adr-label">Positive Impacts</label>
+                    <textarea id="positiveImpacts" name="positiveImpacts" class="adr-textarea" rows="3" placeholder="List benefits..."></textarea>
+                </fieldset>
+
+                <fieldset class="adr-form__group">
+                    <label for="negativeImpacts" class="adr-label">Negative Impacts</label>
+                    <textarea id="negativeImpacts" name="negativeImpacts" class="adr-textarea" rows="3" placeholder="List drawbacks..."></textarea>
+                </fieldset>
+
+                <fieldset class="adr-form__group">
+                    <label for="followUp" class="adr-label">Follow-up Actions</label>
+                    <textarea id="followUp" name="followUp" class="adr-textarea" rows="3" placeholder="List actions..."></textarea>
+                </fieldset>
+
+                <div class="adr-modal__actions">
+                    <button type="button" class="adr-btn adr-btn--secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="adr-btn adr-btn--primary">Save Decision</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
